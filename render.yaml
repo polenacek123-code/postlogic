@@ -1,0 +1,41 @@
+# Render "Blueprint": lets you deploy by pointing Render at your GitHub repo.
+# The values marked sync:false are asked for in the Render dashboard (they are secrets).
+services:
+  - type: web
+    name: postlogic
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_USERNAMES
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: DISCORD_WEBHOOK_ACTIVITY
+        sync: false
+      - key: DISCORD_WEBHOOK_NEWS
+        sync: false
+      - key: DISCORD_WEBHOOK_STAFF
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: DISCORD_VERIFIED_ROLE_ID
+        sync: false
